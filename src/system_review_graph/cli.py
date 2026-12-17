@@ -217,6 +217,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
+    from system_review_graph.monorepo_cli import add_commands
+
+    add_commands(sub)
+
     build = sub.add_parser("build", help="Build JSON and Markdown reports")
     build.add_argument("--manifest", required=True)
     build.add_argument("--out-dir", required=True)

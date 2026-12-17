@@ -418,7 +418,11 @@ def _evidence_register_rows(graph: SystemReviewGraph) -> list[list[object]]:
 
 
 def _gap_register_rows(graph: SystemReviewGraph) -> list[list[object]]:
-    rows: list[list[object]] = []
+    rows: list[list[object]] = [
+        [row.get("kind", "Package finding"), row.get("source") or row.get("id", "packages"),
+         "review", str(row), "Inspect the package evidence and associated verifier gates."]
+        for row in graph.gap_register
+    ]
     for item in graph.known_boundaries:
         rows.append(
             [
@@ -545,7 +549,12 @@ def _gap_register_rows(graph: SystemReviewGraph) -> list[list[object]]:
 
 
 def _action_register_rows(graph: SystemReviewGraph) -> list[list[object]]:
-    rows: list[list[object]] = []
+    rows: list[list[object]] = [
+        [row.get("action", "Review package"), row.get("package") or row.get("id", "maintainer"),
+         "open", row.get("kind", "manifest binding"),
+         ", ".join(row.get("decision_gates", [])) or "Package verification receipt"]
+        for row in graph.action_register
+    ]
     for question in graph.review_questions:
         rows.append(
             [

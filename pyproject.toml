@@ -8,6 +8,7 @@ version = "0.5.4"
 description = "Turn any repo into a system-level review map: what it does, what it trusts, what it blocks, and what reviewers should inspect next."
 readme = "README.md"
 requires-python = ">=3.10"
+dependencies = ["tomli>=2; python_version < '3.11'"]
 license = "MIT"
 authors = [
   { name = "Sai Chandra Madduri and System Review Graph contributors" }

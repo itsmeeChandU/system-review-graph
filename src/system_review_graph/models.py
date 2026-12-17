@@ -177,3 +177,6 @@ class SystemReviewGraph:
     review_questions: list[str]
     rebuild_recipe: list[dict[str, Any]]
     known_boundaries: list[str]
+    gap_register: list[dict[str, Any]] = field(default_factory=list)
+    action_register: list[dict[str, Any]] = field(default_factory=list)
+    contracts: list[dict[str, Any]] = field(default_factory=list)

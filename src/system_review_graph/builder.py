@@ -286,4 +286,7 @@ def build_system_review(manifest: dict[str, Any]) -> SystemReviewGraph:
         review_questions=[str(item) for item in _list(manifest.get("review_questions"))],
         rebuild_recipe=[_dict(row) for row in _list(manifest.get("rebuild_recipe"))],
         known_boundaries=[str(item) for item in _list(manifest.get("known_boundaries"))],
+        gap_register=[_dict(row) for row in _list(manifest.get("gap_register"))],
+        action_register=[_dict(row) for row in _list(manifest.get("action_register"))],
+        contracts=[_dict(row) for row in _list(manifest.get("contracts"))],
     )

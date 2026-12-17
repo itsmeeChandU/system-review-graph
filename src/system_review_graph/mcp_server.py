@@ -409,6 +409,38 @@ TOOL_HANDLERS = {
 }
 
 
+# Match the CLI's JSON operations without requiring an output file.
+def _monorepo_handler(operation):
+    def handler(args):
+        from system_review_graph.monorepo_cli import run
+
+        return _tool_result(run(operation, **args))
+    return handler
+
+
+for _operation in ("package-graph", "environment", "impact", "fix-placement"):
+    _properties = {key: {"type": "string"} for key in ("repo", "manifest")}
+    _required = ["repo"]
+    if _operation != "package-graph":
+        _properties["graph_path"] = {"type": "string"}
+    if _operation in {"package-graph", "impact"}:
+        _properties["previous"] = {"type": "string"}
+    if _operation in {"package-graph", "impact", "fix-placement"}:
+        _properties["diff"] = {"type": "string"}
+        if _operation != "package-graph":
+            _required.append("diff")
+    if _operation == "environment":
+        _properties["interpreter"] = {"type": "string"}
+        _required.append("interpreter")
+    if _operation == "fix-placement":
+        for _key in ("failing_paths", "launchers"):
+            _properties[_key] = {"type": "array", "items": {"type": "string"}}
+    _name = "srg_" + _operation.replace("-", "_")
+    TOOLS.append(_tool_schema(_name, "Python monorepo " + _operation,
+                              _properties, _required, read_only=True))
+    TOOL_HANDLERS[_name] = _monorepo_handler(_operation)
+
+
 def _success(message_id: str | int | None, result: dict[str, Any]) -> dict[str, Any]:
     return {"jsonrpc": "2.0", "id": message_id, "result": result}
 

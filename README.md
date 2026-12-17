@@ -614,3 +614,18 @@ source -> fact -> candidate -> decision -> action -> outcome -> lesson
 ```
 
 That is the path from information to operational wisdom.
+
+### Python monorepos
+
+Discover Python packages and static dependency edges, inspect editable-install
+source resolution, and select package tests from a Git diff. User-owned manifests
+bind workflows, verifier gates and Project OS contracts to concrete package findings.
+
+```sh
+system-review-graph package-graph --repo . --out package-graph.json
+system-review-graph environment --repo . --graph-path package-graph.json --interpreter /path/to/python
+system-review-graph impact --repo . --graph-path package-graph.json --diff main..HEAD
+```
+
+See [Python monorepo commands, MCP tools and limitations](docs/python-monorepos.md)
+and [measured performance](docs/monorepo-benchmark.md).
